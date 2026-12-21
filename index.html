@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jeanne - Gerenciamento de Aquário Low Tech</title>
+    <title>jeanne - Gerenciamento de Aquário Low Tech</title>
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -110,7 +110,7 @@
                     <i class="fa-solid fa-water"></i>
                 </div>
                 <div class="flex items-center gap-2 overflow-hidden">
-                    <h1 class="text-xl font-bold tracking-tight text-white leading-none whitespace-nowrap">Jeanne</h1>
+                    <h1 class="text-xl font-bold tracking-tight text-white leading-none whitespace-nowrap">jeanne</h1>
                     <span class="text-xl text-gray-700 font-light">|</span>
                     <span id="headerTankName" class="text-xl font-bold tracking-tight text-water-400 leading-none truncate">Carregando...</span>
                 </div>
@@ -315,7 +315,7 @@
         // --- CONFIG & STATE ---
         const CONFIG = {
             // Chaves antigas (single-tank), mantidas só para detectar/migrar dados
-            // de quem já usava o Jeanne antes do suporte a múltiplos aquários.
+            // de quem já usava o jeanne antes do suporte a múltiplos aquários.
             storageKeyLogs: 'aqua_logs',
             storageKeyConfig: 'aqua_config',
             storageKeyInventory: 'aqua_inventory',
@@ -413,7 +413,7 @@
 
             // Cria o primeiro aquário. Se o navegador já tinha dados de uma versão
             // anterior (single-tank), eles são copiados para esse aquário em vez de
-            // descartados — ninguém perde histórico ao atualizar o Jeanne.
+            // descartados — ninguém perde histórico ao atualizar o jeanne.
             _migrateOrCreateFirstTank() {
                 const id = crypto.randomUUID();
                 const legacyConfig = localStorage.getItem(CONFIG.storageKeyConfig);
@@ -1128,7 +1128,7 @@
                 });
             },
             async deleteLog(id) { if(await UI.showConfirm('Excluir?')) { Store.logs = Store.logs.filter(l => l.id !== id); Store.saveLogs(); App.checkAlerts(); } },
-            exportCSV() { Utils.generateCSV(Store.logs, 'Jeanne.csv'); },
+            exportCSV() { Utils.generateCSV(Store.logs, 'jeanne.csv'); },
             importCSV(input) {
                 const file = input.files[0];
                 if (!file) return;
@@ -1906,7 +1906,7 @@
                         });
 
                         if(d >= startDateObj && dailyTasks.length > 0) {
-                            dailyTasks.push(`[ ] Atualizar na página do Jeanne`);
+                            dailyTasks.push(`[ ] Atualizar na página do jeanne`);
                             
                             // Format Date for ICS: YYYYMMDD
                             const dateStr = d.toISOString().replace(/[-:]/g, '').split('T')[0];
@@ -1929,7 +1929,7 @@
                     const icsContent = 
                         `BEGIN:VCALENDAR\n` +
                         `VERSION:2.0\n` +
-                        `PRODID:-//Jeanne//Maintenance//PT-BR\n` +
+                        `PRODID:-//jeanne//Maintenance//PT-BR\n` +
                         events.join('\n') + `\n` +
                         `END:VCALENDAR`;
 
@@ -2028,8 +2028,8 @@
                             </div>
                             <div class="flex-1 overflow-y-auto p-6 text-gray-300 space-y-8">
                                 <section>
-                                    <h4 class="text-xl font-bold text-white mb-2">Bem-vindo ao Jeanne</h4>
-                                    <p>O Jeanne é uma ferramenta completa para gestão de aquários "Low Tech" (e High Tech também!), focada em manter o histórico de parâmetros, tarefas e custos organizados. Abaixo você encontra o guia de cada seção.</p>
+                                    <h4 class="text-xl font-bold text-white mb-2">Bem-vindo ao jeanne</h4>
+                                    <p>O jeanne é uma ferramenta completa para gestão de aquários "Low Tech" (e High Tech também!), focada em manter o histórico de parâmetros, tarefas e custos organizados. Abaixo você encontra o guia de cada seção.</p>
                                 </section>
 
                                 <section class="border-l-4 border-water-400 pl-4">
@@ -2074,7 +2074,7 @@
 
                                 <section class="border-l-4 border-orange-400 pl-4">
                                     <h5 class="text-lg font-bold text-white flex items-center gap-2"><i class="fa-solid fa-calculator text-orange-400"></i> Calculadora</h5>
-                                    <p class="text-sm"><strong class="text-gray-400">Uso:</strong> abre a "Jeanne Calc" (<code class="text-xs bg-gray-800 px-1 rounded">calculadora.html</code>) em uma nova aba, com calculadoras e conversores para aquários de água doce, salgada e salobra — volume, substrato, CO2, dosagem de produtos Labcon e mais.</p>
+                                    <p class="text-sm"><strong class="text-gray-400">Uso:</strong> abre a "jeanne Calc" (<code class="text-xs bg-gray-800 px-1 rounded">calculadora.html</code>) em uma nova aba, com calculadoras e conversores para aquários de água doce, salgada e salobra — volume, substrato, CO2, dosagem de produtos Labcon e mais.</p>
                                 </section>
 
                                 <section class="border-l-4 border-indigo-400 pl-4">

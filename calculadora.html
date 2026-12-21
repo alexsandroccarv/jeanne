@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jeanne Calc - Calculadora Profissional de Aquários</title>
+    <title>jeanne Calc - Calculadora Profissional de Aquários</title>
     
     <!-- Tailwind CSS via CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -596,11 +596,11 @@
                     <i class="fas fa-calculator"></i>
                 </div>
                 <div class="header-title-group">
-                    <span class="header-app-name">Jeanne Calc</span>
+                    <span class="header-app-name">jeanne Calc</span>
                 </div>
             </div>
             <a href="index.html" style="color: var(--text-secondary); text-decoration: none; display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem;" onmouseover="this.style.color='var(--accent-primary)'" onmouseout="this.style.color='var(--text-secondary)'">
-                <i class="fas fa-arrow-left"></i> Voltar ao Jeanne
+                <i class="fas fa-arrow-left"></i> Voltar ao jeanne
             </a>
         </div>
 
@@ -2214,9 +2214,9 @@
                 <div class="card">
                     <h3 class="text-lg font-bold mb-3 flex items-center gap-2">
                         <i class="fas fa-info-circle" style="color: var(--accent-primary);"></i>
-                        Sobre o Jeanne Calc
+                        Sobre o jeanne Calc
                     </h3>
-                    <p class="mb-3" style="color: var(--text-secondary);">O Jeanne Calc é uma ferramenta completa para aquaristas, oferecendo calculadoras e conversores essenciais para o gerenciamento de aquários Low Tech, Medium Tech e High Tech.</p>
+                    <p class="mb-3" style="color: var(--text-secondary);">O jeanne Calc é uma ferramenta completa para aquaristas, oferecendo calculadoras e conversores essenciais para o gerenciamento de aquários Low Tech, Medium Tech e High Tech.</p>
                     <p style="color: var(--text-secondary);">Todos os dados são armazenados localmente no seu navegador, garantindo privacidade e acesso offline.</p>
                 </div>
 
@@ -2340,18 +2340,18 @@
         // Lê a config do app principal direto do localStorage (mesma origem).
         // Usado para herdar o tema já escolhido lá e pré-preencher o volume do
         // tanque nas calculadoras de dosagem, evitando digitar tudo de novo.
-        // O Jeanne suporta múltiplos aquários: os dados de cada um ficam em
+        // O jeanne suporta múltiplos aquários: os dados de cada um ficam em
         // "aqua_config_<id>", com "aqua_active_tank" apontando o aquário atual.
         // A chave "aqua_config" (sem sufixo) só existe em navegadores que ainda
-        // não abriram o Jeanne depois do suporte a múltiplos aquários.
-        App.getJeanneConfigKey = function() {
+        // não abriram o jeanne depois do suporte a múltiplos aquários.
+        App.getjeanneConfigKey = function() {
             const activeId = localStorage.getItem('aqua_active_tank');
             return activeId ? `aqua_config_${activeId}` : 'aqua_config';
         };
 
-        App.getJeanneConfig = function() {
+        App.getjeanneConfig = function() {
             try {
-                const raw = localStorage.getItem(App.getJeanneConfigKey());
+                const raw = localStorage.getItem(App.getjeanneConfigKey());
                 return raw ? JSON.parse(raw) : null;
             } catch (e) {
                 return null;
@@ -2363,14 +2363,14 @@
             document.body.className = theme === 'dark' ? '' : `theme-${theme}`;
             App.Store.set('theme', theme);
 
-            // Propaga a troca de tema de volta para o aquário ativo do Jeanne, se
+            // Propaga a troca de tema de volta para o aquário ativo do jeanne, se
             // existir, para as duas páginas ficarem sincronizadas independente de
             // onde o usuário mexeu.
             if (!opts || !opts.skipSync) {
-                const aquaConfig = App.getJeanneConfig();
+                const aquaConfig = App.getjeanneConfig();
                 if (aquaConfig) {
                     aquaConfig.theme = theme === 'dark' ? 'default' : theme;
-                    try { localStorage.setItem(App.getJeanneConfigKey(), JSON.stringify(aquaConfig)); } catch (e) {}
+                    try { localStorage.setItem(App.getjeanneConfigKey(), JSON.stringify(aquaConfig)); } catch (e) {}
                 }
             }
 
@@ -2383,12 +2383,12 @@
         };
 
         App.UI.loadConfig = function() {
-            const aquaConfig = App.getJeanneConfig();
+            const aquaConfig = App.getjeanneConfig();
             const jeanneTheme = aquaConfig && aquaConfig.theme
                 ? (aquaConfig.theme === 'default' ? 'dark' : aquaConfig.theme)
                 : null;
             const theme = jeanneTheme || App.Store.get('theme', 'dark');
-            // skipSync: acabamos de ler do Jeanne, não precisa regravar nele agora.
+            // skipSync: acabamos de ler do jeanne, não precisa regravar nele agora.
             App.UI.setTheme(theme, { skipSync: true });
         };
 
@@ -3549,8 +3549,8 @@
             }
 
             // Pré-preenche o volume do tanque no Labcon com o valor já configurado
-            // no Jeanne, evitando digitar de novo o mesmo dado nas duas páginas.
-            const aquaConfig = App.getJeanneConfig();
+            // no jeanne, evitando digitar de novo o mesmo dado nas duas páginas.
+            const aquaConfig = App.getjeanneConfig();
             const labcomVolumeInput = document.getElementById('labcomVolume');
             if (aquaConfig && aquaConfig.tankVolume && labcomVolumeInput && !labcomVolumeInput.value) {
                 labcomVolumeInput.value = aquaConfig.tankVolume;
