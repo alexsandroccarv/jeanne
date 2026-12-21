@@ -1,12 +1,14 @@
-# Aquazen
+# Jeanne
 
 ### Sistema de Gerenciamento de Aquários (SPA)
 
-O **Aquazen** é uma Single Page Application (SPA) robusta e profissional, desenvolvida inteiramente em um único arquivo HTML, projetada para auxiliar aquaristas (Low Tech e High Tech) no monitoramento e gestão completa de seus ecossistemas aquáticos.
+> O nome é uma homenagem a **Jeanne Villepreux-Power** (França, 1794–1871), que em 1832 desenvolveu um dos primeiros recipientes de vidro para observar organismos marinhos vivos com circulação de água: o ancestral do aquário moderno.
+
+O **Jeanne** é uma Single Page Application (SPA) robusta e profissional, desenvolvida inteiramente em um único arquivo HTML, projetada para auxiliar aquaristas (Low Tech e High Tech) no monitoramento e gestão completa de seus ecossistemas aquáticos.
 
 ## Sobre o Projeto
 
-O objetivo do Aquazen é fornecer uma ferramenta acessível, sem necessidade de instalação de servidores ou bancos de dados complexos, para registrar parâmetros da água, controlar manutenções, gerenciar inventário e visualizar a evolução do aquário através de dashboards intuitivos.
+O objetivo do Jeanne é fornecer uma ferramenta acessível, sem necessidade de instalação de servidores ou bancos de dados complexos, para registrar parâmetros da água, controlar manutenções, gerenciar inventário e visualizar a evolução do aquário através de dashboards intuitivos.
 
 ### Funcionalidades Principais
 
@@ -20,7 +22,7 @@ O objetivo do Aquazen é fornecer uma ferramenta acessível, sem necessidade de 
 
 * **Galeria de Evolução:** Linha do tempo visual construída a partir das fotos anexadas aos registros diários.
 
-* **Calculadora Integrada (Aquazen Calc):** Página dedicada (`calculadora.html`, acessível pelo menu "Calculadora") com calculadoras e conversores para aquários de água doce, salgada e salobra — volume, substrato, CO2, dosagem e mais.
+* **Calculadora Integrada (Jeanne Calc):** Página dedicada (`calculadora.html`, acessível pelo menu "Calculadora") com calculadoras e conversores para aquários de água doce, salgada e salobra — volume, substrato, CO2, dosagem e mais.
 
 * **Alertas Dinâmicos:** Notificações automáticas sobre atrasos em manutenções e níveis críticos de parâmetros químicos (alertas de atraso e de emergência funcionam de forma independente).
 
@@ -28,7 +30,7 @@ O objetivo do Aquazen é fornecer uma ferramenta acessível, sem necessidade de 
 
 * **Identidade do Tanque:** Suporte a água doce, salgada e salobra, estilo de montagem (comunitário, plantado, biótopo, etc.) e ID do tanque para organizar backups de múltiplos aquários.
 
-* **Múltiplos Aquários:** Cadastre quantos aquários quiser, cada um com seus próprios registros, inventário e configurações, completamente isolados entre si. Troque entre eles pelo seletor no cabeçalho, sem precisar de múltiplas instalações ou abas separadas. Quem já usava o Aquazen antes desse recurso não perde nada — os dados existentes viram automaticamente o primeiro aquário.
+* **Múltiplos Aquários:** Cadastre quantos aquários quiser, cada um com seus próprios registros, inventário e configurações, completamente isolados entre si. Troque entre eles pelo seletor no cabeçalho, sem precisar de múltiplas instalações ou abas separadas. Quem já usava o Jeanne antes desse recurso não perde nada — os dados existentes viram automaticamente o primeiro aquário.
 
 * **Backup & Restore:** Sistema completo de exportação e importação de dados em formato JSON, garantindo a portabilidade entre navegadores e dispositivos.
 
@@ -50,7 +52,7 @@ O projeto segue a filosofia **Single-File**, onde toda a estrutura, estilo e ló
 
 ## Padrões de Cores e Temas
 
-O Aquazen possui um motor de temas dinâmico que permite ao usuário alterar a aparência da aplicação instantaneamente. As paletas foram pensadas para o conforto visual e contexto do aquarismo.
+O Jeanne possui um motor de temas dinâmico que permite ao usuário alterar a aparência da aplicação instantaneamente. As paletas foram pensadas para o conforto visual e contexto do aquarismo.
 
 | Tema | Nome Visual | Descrição | 
  | ----- | ----- | ----- | 
@@ -63,7 +65,7 @@ O Aquazen possui um motor de temas dinâmico que permite ao usuário alterar a a
 
 ### Uso Local
 
-Para utilizar o Aquazen diretamente no seu computador, sem necessidade de internet (após o primeiro carregamento das CDNs) ou servidor:
+Para utilizar o Jeanne diretamente no seu computador, sem necessidade de internet (após o primeiro carregamento das CDNs) ou servidor:
 
 1. Baixe os arquivos `index.html` e `calculadora.html` (mantenha-os na mesma pasta — o menu "Calculadora" do `index.html` abre o `calculadora.html`).
 

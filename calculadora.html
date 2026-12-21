@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aquazen Calc - Calculadora Profissional de Aquários</title>
+    <title>Jeanne Calc - Calculadora Profissional de Aquários</title>
     
     <!-- Tailwind CSS via CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -596,11 +596,11 @@
                     <i class="fas fa-calculator"></i>
                 </div>
                 <div class="header-title-group">
-                    <span class="header-app-name">Aquazen Calc</span>
+                    <span class="header-app-name">Jeanne Calc</span>
                 </div>
             </div>
             <a href="index.html" style="color: var(--text-secondary); text-decoration: none; display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem;" onmouseover="this.style.color='var(--accent-primary)'" onmouseout="this.style.color='var(--text-secondary)'">
-                <i class="fas fa-arrow-left"></i> Voltar ao Aquazen
+                <i class="fas fa-arrow-left"></i> Voltar ao Jeanne
             </a>
         </div>
 
@@ -2214,9 +2214,9 @@
                 <div class="card">
                     <h3 class="text-lg font-bold mb-3 flex items-center gap-2">
                         <i class="fas fa-info-circle" style="color: var(--accent-primary);"></i>
-                        Sobre o Aquazen Calc
+                        Sobre o Jeanne Calc
                     </h3>
-                    <p class="mb-3" style="color: var(--text-secondary);">O Aquazen Calc é uma ferramenta completa para aquaristas, oferecendo calculadoras e conversores essenciais para o gerenciamento de aquários Low Tech, Medium Tech e High Tech.</p>
+                    <p class="mb-3" style="color: var(--text-secondary);">O Jeanne Calc é uma ferramenta completa para aquaristas, oferecendo calculadoras e conversores essenciais para o gerenciamento de aquários Low Tech, Medium Tech e High Tech.</p>
                     <p style="color: var(--text-secondary);">Todos os dados são armazenados localmente no seu navegador, garantindo privacidade e acesso offline.</p>
                 </div>
 
@@ -2336,22 +2336,22 @@
             }
         };
 
-        // ========== INTEGRAÇÃO COM O AQUAZEN (index.html) ==========
+        // ========== INTEGRAÇÃO COM O JEANNE (index.html) ==========
         // Lê a config do app principal direto do localStorage (mesma origem).
         // Usado para herdar o tema já escolhido lá e pré-preencher o volume do
         // tanque nas calculadoras de dosagem, evitando digitar tudo de novo.
-        // O Aquazen suporta múltiplos aquários: os dados de cada um ficam em
+        // O Jeanne suporta múltiplos aquários: os dados de cada um ficam em
         // "aqua_config_<id>", com "aqua_active_tank" apontando o aquário atual.
         // A chave "aqua_config" (sem sufixo) só existe em navegadores que ainda
-        // não abriram o Aquazen depois do suporte a múltiplos aquários.
-        App.getAquazenConfigKey = function() {
+        // não abriram o Jeanne depois do suporte a múltiplos aquários.
+        App.getJeanneConfigKey = function() {
             const activeId = localStorage.getItem('aqua_active_tank');
             return activeId ? `aqua_config_${activeId}` : 'aqua_config';
         };
 
-        App.getAquazenConfig = function() {
+        App.getJeanneConfig = function() {
             try {
-                const raw = localStorage.getItem(App.getAquazenConfigKey());
+                const raw = localStorage.getItem(App.getJeanneConfigKey());
                 return raw ? JSON.parse(raw) : null;
             } catch (e) {
                 return null;
@@ -2363,14 +2363,14 @@
             document.body.className = theme === 'dark' ? '' : `theme-${theme}`;
             App.Store.set('theme', theme);
 
-            // Propaga a troca de tema de volta para o aquário ativo do Aquazen, se
+            // Propaga a troca de tema de volta para o aquário ativo do Jeanne, se
             // existir, para as duas páginas ficarem sincronizadas independente de
             // onde o usuário mexeu.
             if (!opts || !opts.skipSync) {
-                const aquaConfig = App.getAquazenConfig();
+                const aquaConfig = App.getJeanneConfig();
                 if (aquaConfig) {
                     aquaConfig.theme = theme === 'dark' ? 'default' : theme;
-                    try { localStorage.setItem(App.getAquazenConfigKey(), JSON.stringify(aquaConfig)); } catch (e) {}
+                    try { localStorage.setItem(App.getJeanneConfigKey(), JSON.stringify(aquaConfig)); } catch (e) {}
                 }
             }
 
@@ -2383,12 +2383,12 @@
         };
 
         App.UI.loadConfig = function() {
-            const aquaConfig = App.getAquazenConfig();
-            const aquazenTheme = aquaConfig && aquaConfig.theme
+            const aquaConfig = App.getJeanneConfig();
+            const jeanneTheme = aquaConfig && aquaConfig.theme
                 ? (aquaConfig.theme === 'default' ? 'dark' : aquaConfig.theme)
                 : null;
-            const theme = aquazenTheme || App.Store.get('theme', 'dark');
-            // skipSync: acabamos de ler do Aquazen, não precisa regravar nele agora.
+            const theme = jeanneTheme || App.Store.get('theme', 'dark');
+            // skipSync: acabamos de ler do Jeanne, não precisa regravar nele agora.
             App.UI.setTheme(theme, { skipSync: true });
         };
 
@@ -3549,8 +3549,8 @@
             }
 
             // Pré-preenche o volume do tanque no Labcon com o valor já configurado
-            // no Aquazen, evitando digitar de novo o mesmo dado nas duas páginas.
-            const aquaConfig = App.getAquazenConfig();
+            // no Jeanne, evitando digitar de novo o mesmo dado nas duas páginas.
+            const aquaConfig = App.getJeanneConfig();
             const labcomVolumeInput = document.getElementById('labcomVolume');
             if (aquaConfig && aquaConfig.tankVolume && labcomVolumeInput && !labcomVolumeInput.value) {
                 labcomVolumeInput.value = aquaConfig.tankVolume;

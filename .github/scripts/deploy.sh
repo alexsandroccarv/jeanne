@@ -4,7 +4,7 @@
 #   SSH_HOST     (obrigatório)  ex.: servidor.exemplo.com
 #   SSH_USER     (obrigatório)  ex.: deploy
 #   SSH_KEY      (obrigatório)  chave PRIVADA SSH dedicada ao deploy
-#   DEPLOY_PATH  (obrigatório)  ex.: /var/www/aquazen
+#   DEPLOY_PATH  (obrigatório)  ex.: /var/www/jeanne
 #   SSH_PORT     (opcional, padrão 22)
 set -euo pipefail
 
